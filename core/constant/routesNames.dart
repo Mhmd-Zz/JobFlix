@@ -1,0 +1,33 @@
+class AppRoutes {
+  static const String splashScreen = '/';
+  static const String onBoardingScreen = '/onBoardingScreen';
+  static const String welcome = '/welcome';
+  static const String jobSeekerSignUp = '/jobSeekerSignUp';
+  static const String jobSeekerLogin = '/jobSeekerLogin';
+  static const String employerSignUp = '/employerSignUp';
+  static const String employerLogin = '/employerLogin';
+  static const String checkEmailVerificationCode = '/checkEmailVerificationCode';
+  static const String forgotPassword = '/forgotPassword';
+  static const String resetPasswordVerifyCode = '/resetPasswordVerifyCode';
+  static const String resetPassword = '/resetPassword';
+  static const String jobSeekerHomePage = '/jobSeekerHome';
+  static const String employerHomePage = '/employerHome';
+  static const String postingJobs = '/postingJobs';
+  static const String jobPostDetails = '/jobPostDetails';
+  static const String searchForJobSeekers = '/searchForJobSeekers';
+  static const String searchForJobs = '/searchForJobs';
+  static const String filtersScreen = '/filtersScreen';
+  static const String jobSeekerProfileWelcomingPage = '/profileWelcomingPage';
+  static const String employerProfileWelcomingPage = '/employerProfileWelcomingPage';
+  static const String uploadJobSeekerImagePage = '/uploadImagePage';
+  static const String uploadEmployerImagePage = '/uploadEmployerImagePage';
+  static const String jobSeekerProfileInfoPage = '/profileInfoPage';
+  static const String employerProfileInfoPage = '/employerProfileInfoPage';
+  static const String jobSeekerProfilePage = '/jobSeekerProfilePage';
+  static const String employerProfilePage = '/employerProfilePage';
+  static const String editJobSeekerProfilePage = '/editProfilePage';
+  static const String editEmployerProfilePage = '/editEmployerProfilePage';
+  static const String employerPosts = '/employerPosts';
+  static const String noPostsPage = '/noPostsPage';
+  static const String applyJobPage = '/applyJobPage';
+}
