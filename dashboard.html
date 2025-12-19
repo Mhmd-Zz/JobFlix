@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      .charts-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(200px, 1fr));
+        gap: 25px;
+        margin-top: 40px;
+        padding: 20px;
+      }
+
+      .chart-box {
+        background: #0a1a2f;
+        padding: 20px;
+        border-radius: 12px;
+        height: 400px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .chart-box canvas {
+        width: 300;
+        height: 100% !important;
+      }
+
+      @media (max-width: 900px) {
+        .charts-container {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+    <title>JobFlix Dashboard</title>
+  </head>
+  <body>
+    <div class="menu">
+      <ul>
+        <li class="profile">
+          <div class="img-box">
+            <img src="me.jpg" alt="image" />
+          </div>
+          <h2>Mohammd Al-Shaikh</h2>
+        </li>
+        <li>
+          <a class="active" href="">
+            <i class="fas fa-home"></i>
+            <p>Dashboard</p>
+          </a>
+        </li>
+        <li>
+          <a href="admin/employersPage.php">
+            <i class="fas fa-user-group"></i>
+            <p>Employers</p>
+          </a>
+        </li>
+        <li>
+          <a href="admin/jobSeekersPage.php">
+            <i class="fas fa-user-group"></i>
+            <p>JobSeekers</p>
+          </a>
+        </li>
+        <li>
+          <a href="admin/postsPage.php">
+            <i class="fas fa-pen"></i>
+            <p>Posts</p>
+          </a>
+        </li>
+        <li>
+          <a href="admin/applicationsPage.php">
+            <i class="fas fa-briefcase"></i>
+            <p>Applications</p>
+          </a>
+        </li>
+        <li>
+          <a href="">
+            <i class="fas fa-cog"></i>
+            <p>Settings</p>
+          </a>
+        </li>
+        <li class="log-out">
+          <a href="">
+            <i class="fas fa-sign-out"></i>
+            <p>Log-Out</p>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="content">
+      <div class="title-info">
+        <p>Dashboard</p>
+        <i class="fas fa-chart-bar"> </i>
+      </div>
+
+      <div class="charts-container">
+        <div class="chart-box">
+          <canvas id="employersChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="jobSeekersChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="jobsChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="applicationsChart"></canvas>
+        </div>
+      </div>
+    </div>
+    <script>
+fetch("http://localhost:8012/jobflex/admin/dashboardStats.php")
+  .then(res => res.json())
+  .then(data => {
+    
+    // employer monthly
+    const empLabels = data.employers_monthly.map(x => x.month);
+    const empValues = data.employers_monthly.map(x => x.total);
+
+    new Chart(document.getElementById("employersChart"), {
+      type: "line",
+      data: {
+        labels: empLabels,
+        datasets: [{
+          label: "Employers Growth",
+          data: empValues
+        }]
+      }
+    });
+
+    // jobseeker monthly
+    const seekLabels = data.jobseekers_monthly.map(x => x.month);
+    const seekValues = data.jobseekers_monthly.map(x => x.total);
+
+    new Chart(document.getElementById("jobSeekersChart"), {
+      type: "line",
+      data: {
+        labels: seekLabels,
+        datasets: [{
+          label: "Job Seekers Growth",
+          data: seekValues
+        }]
+      }
+    });
+
+    // post monthly
+    const postLabels = data.posts_monthly.map(x => x.month);
+    const postValues = data.posts_monthly.map(x => x.total);
+
+    new Chart(document.getElementById("jobsChart"), {
+      type: "line",
+      data: {
+        labels: postLabels,
+        datasets: [{
+          label: "Posts Growth",
+          data: postValues
+        }]
+      },
+      // options: {
+      //   scales: {
+      //     y: {
+      //       beginAtZero: true,
+      //       ticks: {
+      //         stepSize: 1,
+      //         callback: function(value){
+      //           return Number.isInteger(value) ? value : "";
+      //         }
+      //       }
+      //     }
+      //   }
+      // }
+    });
+
+    // application status
+    const statusLabels = data.applications_status.map(x => x.status);
+    const statusValues = data.applications_status.map(x => x.total);
+
+    new Chart(document.getElementById("applicationsChart"), {
+      type: "doughnut",
+      data: {
+        labels: statusLabels,
+        datasets: [{
+          label: "Applications Status",
+          data: statusValues
+        }]
+      }
+    });
+
+  });
+</script>
+  </body>
+</html>
